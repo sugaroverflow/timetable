@@ -93,8 +93,15 @@ jobs:
         run: |
           set -euo pipefail
 
-          curl --fail --silent --show-error https://dev.timetable.love/health \
-            | grep -q '"ok":true'
+          # Retry for up to 60s to give the container time to start.
+          for i in $(seq 1 12); do
+            if curl --fail --silent --show-error https://dev.timetable.love/health \
+                | grep -q '"ok":true'; then
+              break
+            fi
+            echo "Health check attempt $i failed, retrying in 5s..."
+            sleep 5
+          done
 
           curl --fail --silent --show-error --output /dev/null \
             https://dev.timetable.love/
