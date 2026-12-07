@@ -740,7 +740,9 @@ Stable names for feature pieces, so instructions can reference them precisely.
 
 ## How this project is run (Ed's dev-ops conventions)
 
-- Agents also follow Ed's shared instructions in edsaperia/dev-ops: `AGENTS.md`, `CONVENTIONS.md` (builders, coordinators, pull requests) and `claude/QUESTIONS-PAGE.md` (Ed's questions page, where every ask of Ed goes). Read them from dev-ops `main`; a session whose GitHub tool cannot reach edsaperia clones dev-ops (public) instead. This file wins where the two disagree.
-- **Merging is Ed's decision, on his page**, and the coordinator does the merge. Merging to `main` deploys **dev** only. **Production is never deployed by an agent**: when a release is ready, the coordinator asks Ed, and Ed runs `deploy-production.yml` himself (see Git & deploy workflow above).
+- Agents also follow Ed's shared instructions in edsaperia/dev-ops: `AGENTS.md` and `CONVENTIONS.md` (builders, coordinators, pull requests). Read them from dev-ops `main`; a session whose GitHub tool cannot reach edsaperia clones dev-ops (public) instead. This file wins where the two disagree.
+- **Ed works with the coordinator in its own session** (since 2026-12-07; his questions page is retired, and answers there reach no one). Asks go to him there, one decision at a time, each recorded on GitHub the same turn (CONVENTIONS, *Working with the owner: in the coordinator's session*).
+- When this file describes the code differently from how it is, follow the code, say so, and fix this file in the same PR; when it is hard to tell which is right, ask Ed (a builder through its coordinator). Rules about how we work still win: see dev-ops AGENTS.md.
+- **Merging is Ed's decision**, and the coordinator does the merge. Merging to `main` deploys **dev** only. **Production is never deployed by an agent**: when a release is ready, the coordinator asks Ed, and Ed runs `deploy-production.yml` himself (see Git & deploy workflow above).
 - **Other people's PRs** (contributors other than Ed's builders) are theirs: the coordinator reviews and asks Ed, and never pushes to or merges them unasked.
-- `.claude/skills/page-contract/` (checks writes to Ed's page) is copied from dev-ops; refresh it from there. `.claude/settings.json` carries the shared standing permissions on top of this project's own, and `defaultMode: "auto"`.
+- `.claude/settings.json` carries the shared standing permissions on top of this project's own, and `defaultMode: "auto"`.
